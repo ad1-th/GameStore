@@ -1,0 +1,136 @@
+{% load static %}
+
+<header class="section-header">
+<section class="header-main">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark border-bottom">
+    <div class="container">
+
+        <!-- LOGO -->
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <strong>Game Store</strong>
+        </a>
+
+        <!-- Mobile toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <!-- LEFT MENU -->
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <!-- GAMES DROPDOWN -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Games
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark">
+                        <li><a class="dropdown-item" href="{% url 'games:category' 'casual' %}">Casual</a></li>
+                        <li><a class="dropdown-item" href="{% url 'games:category' 'multiplayer' %}">Multiplayer</a></li>
+                        <li><a class="dropdown-item" href="{% url 'games:category' 'action' %}">Action</a></li>
+                        <li><a class="dropdown-item" href="{% url 'games:category' 'story' %}">Story Mode</a></li>
+                        <li><a class="dropdown-item" href="{% url 'games:category' 'free' %}">Free to Play</a></li>
+                        <li><a class="dropdown-item" href="{% url 'games:category' 'racing' %}">Racing</a></li>
+                    </ul>
+                </li>
+
+                <!-- ABOUT PAGE -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'about' %}">About</a>
+                </li>
+
+                <!-- SUPPORT PAGE -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'support' %}">Support</a>
+                </li>
+
+            </ul>
+
+            <!-- SEARCH BAR -->
+            <form class="d-flex me-3" method="get" action="{% url 'games:search' %}">
+                <input class="form-control me-2" type="search" name="q" placeholder="Search games" value="{{ request.GET.q }}">
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fa fa-search"></i>
+                    </button>
+            </form>
+
+
+            <ul class="navbar-nav align-items-center">
+
+                {% if user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center"
+                        href="#" id="userDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+
+                            <div class="user-avatar">
+                                {{ request.user.username|first|upper }}
+                            </div>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark user-dropdown"
+                            aria-labelledby="userDropdown">
+
+                            <li>
+                                <a class="dropdown-item" href="{% url 'profile' %}">
+                                    <i class="fa fa-user me-2"></i> Profile
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="{% url 'library:library' %}">
+                                    <i class="fa fa-gamepad me-2"></i> My Library
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="{% url 'wishlist' %}">
+                                    <i class="fa fa-heart me-2"></i> Wishlist
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'my_orders' %}">
+                                    <i class="fa fa-receipt me-2"></i> My Orders
+                                </a>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <form method="post" action="{% url 'logout' %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item text-danger">
+                                        <i class="fa fa-sign-out-alt me-2"></i> Logout
+                                    </button>
+                                </form>
+                            </li>
+
+                        </ul>
+                    </li>
+
+                     <li class="nav-item">
+                        <a href="{% url 'cart:view' %}" class="btn btn-outline-light">
+                            <i class="fa fa-shopping-cart"></i> Cart
+                        </a>
+                    </li>
+
+                {% else %}
+                    <li class="nav-item me-2">
+                        <a href="{% url 'login' %}" class="btn btn-outline-primary">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'register' %}" class="btn btn-outline-primary">Register</a>
+                    </li>
+                {% endif %}
+
+            </ul>
+
+
+        </div>
+    </div>
+</nav>
+
+</section>
+</header>

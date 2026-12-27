@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-5">
+    <h2 class="mb-4"><i class="fa fa-gamepad"></i> My Library</h2>
+
+    {% if owned_games %}
+        <div class="row g-3">
+    {% for item in owned_games %}
+            {% with game=item.game %}
+                {% include "partials/game_card.html" %}
+            {% endwith %}
+    {% endfor %}
+        </div>
+    {% else %}
+        <h5><p>You don’t own any games yet.</p></h5>
+    {% endif %}
+</div>
+
+{% endblock %}

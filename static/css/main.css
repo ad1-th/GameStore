@@ -1,0 +1,62 @@
+body {
+    background-color: #1b1b1b;
+    color: #fff;
+    /* font-family: 'Roboto', sans-serif; */
+}
+
+.text-muted{
+    color: #ccc !important;
+}
+
+/* ===============================
+   USER AVATAR DROPDOWN
+================================ */
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    background-color: #0d6efd; /* Bootstrap primary */
+    color: #fff;
+    border-radius: 50%;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.user-dropdown {
+    min-width: 200px;
+}
+
+.user-dropdown .dropdown-item {
+    display: flex;
+    align-items: center;
+}
+
+.user-dropdown .dropdown-item i {
+    width: 20px;
+}
+
+/* Universal game card */
+.game-card {
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.game-card-img {
+    height: 160px;
+    object-fit: cover;
+}
+
+.footer{
+    background-color: black;
+}
+
+

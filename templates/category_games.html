@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-5">
+    <h3 class="mb-4">{{ category_name }}</h3>
+
+    <div class="row g-3">
+        {% for game in games %}
+                {% include "partials/game_card.html" %}
+        {% empty %}
+            <p>No games found.</p>
+        {% endfor %}
+    </div>
+</div>
+
+
+{% endblock %}

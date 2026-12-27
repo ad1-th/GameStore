@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-5">
+    <h2 class="mb-4"><i class="fa fa-receipt"></i> My Orders</h2>
+
+    {% if orders %}
+        <div class="row g-4">
+            {% for order in orders %}
+                <div class="col-6 col-md-3">
+                    <div class="card bg-dark text-light game-card h-100">
+                        <img src="{{ order.game.cover_image.url }}" class="card-img-top object-fit-cover">
+
+                        <div class="card-body">
+                            <h5>{{ order.game.title }}</h5>
+                            <p class="mb-1">₹ {{ order.amount }}</p>
+                            <small class="text-muted">
+                                Purchased on {{ order.created_at|date:"M d, Y" }}
+                            </small>
+
+                            <a href="{% url 'games:detail' order.game.id %}"
+                               class="btn btn-outline-primary w-100 mt-3">
+                                View Game
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <h5><p>You haven’t purchased any games yet.</p></h5>
+    {% endif %}
+</div>
+
+{% endblock %}

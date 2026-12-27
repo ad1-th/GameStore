@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="container my-5">
+    <h3 class="mb-4">🔥 Trending Games</h3>
+
+    <div class="row g-3">
+    {% for game in trending_games %}
+            {% include "partials/game_card.html" %}
+    {% endfor %}
+    </div>
+</div>
+
+<div class="container my-5">
+    <h3 class="mb-4">🚀 Upcoming Games</h3>
+
+    <div class="row g-3">
+    {% for game in upcoming_games %}
+            {% include "partials/game_card.html" %}
+    {% endfor %}
+    </div>
+</div>
+
+
+{% endblock %}

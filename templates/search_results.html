@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-5">
+    <h3 class="mb-4"><i class="fa fa-search"></i>
+         Search Results for "{{ query }}"
+    </h3>
+
+    {% if games %}
+        <div class="row g-4">
+            {% for game in games %}
+                {% include "partials/game_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-muted">No games found.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

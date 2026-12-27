@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-5">
+    <h2 class="mb-4"><i class="fa fa-heart"></i> My Wishlist</h2>
+
+    <div class="row g-4">
+        {% for item in items %}
+            <div class="col-6 col-md-3">
+                <div class="card bg-dark text-light game-card h-100">
+                    <img src="{{ item.game.cover_image.url }}" class="card-img-top object-fit-cover">
+                    <div class="card-body">
+                        <h5>{{ item.game.title }}</h5>
+
+                        <a href="{% url 'games:detail' item.game.id %}"
+                           class="btn btn-outline-primary w-100 mb-2">
+                            View Game
+                        </a>
+
+                        <a href="{% url 'wishlist_remove' item.game.id %}"
+                           class="btn btn-outline-danger w-100">
+                            Remove
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <h5><p>No games in your wishlist yet.</p></h5>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

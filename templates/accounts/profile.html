@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-5">
+    <h2 class="mb-4">
+        <i class="fa fa-user"></i> My Profile</h2>
+
+    <div class="card bg-dark text-light p-4 mb-4">
+        <h4>{{ request.user.username }}</h4>
+        <p class="text-muted mb-0">{{ request.user.email }}</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card bg-dark text-light text-center p-4">
+                <h3>{{ owned_count }}</h3>
+                <p class="mb-0"><i class="fa fa-gamepad"></i> Games Owned</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-dark text-light text-center p-4">
+                <h3>{{ wishlist_count }}</h3>
+                <p class="mb-0"><i class="fa fa-heart"></i> Wishlist</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-dark text-light text-center p-4">
+                <h3>{{ order_count }}</h3>
+                <p class="mb-0"><i class="fa fa-receipt"></i> Orders</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
